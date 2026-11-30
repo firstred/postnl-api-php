@@ -130,9 +130,9 @@ abstract class AbstractRestResponseProcessor extends AbstractResponseProcessor
 
             $exceptionData = [
                 [
-                    'message'     => isset($error->message) ? (string) $error->message : '',
-                    'description' => isset($error->description) ? (string) $error->description : '',
-                    'code'        => isset($error->code) ? (int) $error->code : 0,
+                    'message'     => (string) ($error->Message ?? $error->message ?? ''),
+                    'description' => (string) ($error->Description ?? $error->description ?? ''),
+                    'code'        => (int) ($error->Code ?? $error->code ?? 0),
                 ],
             ];
             throw new CifException(message: $exceptionData);
